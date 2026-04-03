@@ -1,0 +1,18 @@
+.h2 {
+    font-size: var(--mantine-font-size-sm);
+    font-weight: 500;
+    line-height: var(--mantine-line-height-sm);
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.iconRefreshSpin {
+    animation: spin 2s linear infinite;
+}

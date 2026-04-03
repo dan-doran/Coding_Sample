@@ -1,0 +1,18 @@
+.p {
+    font-size: var(--mantine-font-size-xs);
+    font-weight: normal;
+    line-height: var(--mantine-line-height-xs);
+}
+
+.tfoot {
+    background-color: var(--mantine-color-white);
+    border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.tfootTd {
+    padding-top: 0.25rem;
+}
+
+.table {
+    border-left: 2.5px dotted var(--mantine-color-gray-2);
+}

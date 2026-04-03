@@ -1,0 +1,12 @@
+.container {
+    border: 1px solid var(--mantine-color-gray-2);
+    border-radius: var(--mantine-radius-md);
+    box-shadow: var(--mantine-shadow-sm);
+}
+
+.scrollArea {
+    background-color: var(--mantine-color-gray-0);
+    display: flex;
+    gap: 0;
+    overflow: auto;
+}

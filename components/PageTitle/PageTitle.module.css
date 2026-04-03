@@ -1,0 +1,21 @@
+.h1 {
+    font-family: var(--font-barlow), serif;
+    font-size: var(--mantine-font-size-lg);
+    font-weight: 400;
+    line-height: var(--mantine-line-height-lg);
+}
+
+.h1Simple {
+    font-family: var(--font-barlow), serif;
+    font-size: var(--mantine-font-size-md);
+    font-weight: 400;
+    line-height: var(--mantine-line-height-md);
+}
+
+.h4 {
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-sm);
+    font-weight: normal;
+    line-height: 1;
+    transform: translateY(-4px);
+}
