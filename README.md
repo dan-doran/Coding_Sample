@@ -1,23 +1,28 @@
-### Publish Tables Subsystem
+## Polyglot Persistence Dashboard
+### _Architecture sample extracted from production code_
 
-> Also see root-level [readme](../../README.md), [architecture](../../ARCHITECTURE.md), and [changelog](../../CHANGELOG.md) docs.
+This polyglot-persistence dashboard is a subsystem that implements an idempotent UI for synchronizing, monitoring, and user-managing the distribution of live data across three different database technologies, and S3 objects.
 
-The Publish Tables subsystem implements a specialized dashboard and UI for synchronizing, monitoring, and user-managing the distribution of Footage metadata across three primary data stores: **PostgreSQL**, **Algolia** (search indexes), and **DynamoDB**.
+![hybrid_store.png](hybrid_store.png)
 
-#### Overview
+- **PostgreSQL**: The source of truth, and relational workhorse for APIs and reporting
+- **DynamoDB**: Partner-facing documents at lightning speed, and the canonical archive
+- **Algolia**: Full-text search & faceted browse, and specialized e-commerce
+
+### Overview
 
 The subsystem front end provides users with a `/publish-tables/footage/{domain}/{FRN}` view (where a domain is one of Clips, Collections, Models, or Scenes) that serves as a truth-check and idempotent synchronizer. It compares the data in the source-of-truth PostgreSQL database with the live state in the other stores to ensure that data points match and distribution status matches (where status is one of Created, Approved, Un-approved, or Archived \[soft-deleted\]), and offers expressive controls that users can interact with to update or correct data across stores. The view also highlights a variety of non-valid data and statuses with color, icons, and expressive messages.
 
 The subsystem back end represents each Domain in each data store with a declarative schema, and uses these schemas to consistently both validate and transform data throughout the distribution workflow. If validation does not pass, or transformation/distribution fails, the back end enters a graceful fallback state and relays detailed messages to the front end.
 
-#### Key Features
+### Key Features
 
 - **Visual Verification**: Users quickly observe all data points from Algolia, DDB, and RDBMS side-by-side.
 - **Automated Workflows**: Numerous checks, transformations, and transfers take place quickly while the user is presented with progress indicators and expressive messaging.
 - **Hybrid Store Support**: RDBMS for reporting and similar complex tasks, NoSQL for rapid distribution to partners, and full-text search with faceting for ecommerced.
 - **Relation Handling**: Relationships between data Domains (sometimes quite complicated) are simply and consistently enforced, whether in RDBMS or NoSQL.
 
-#### Technical Notes
+### Technical Notes
 
 - **Zod**: This is the library used for schema-based validation and transformation. We are pushing the boundaries of what is currently supported.
 - **Idempotency**: For system simplicity and data-consistency, each function and user action is fully idempotent.
@@ -33,6 +38,5 @@ The subsystem back end represents each Domain in each data store with a declarat
 > + Algolia's representation of relations is unlike other domains and often very complex. Wade in with caution.
 > > Models–Clips relation as represented in a Clip in Algolia is worth calling out for its extreme complexity. Models' data is aggregated, transformed (sometimes radically, e.g. `peopleCount`), and even combined with data not from the Models (e.g. `searchWords`).
 
-![hybrid_store.png](hybrid_store.png)
 ![ui_example_0.png](ui_example_0.png)
 ![ui_example_1.png](ui_example_1.png)
